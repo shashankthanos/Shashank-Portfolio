@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import "../Styles/Resume.css";
-import resumePreview from "../Assets/resume-preview.png";
+import resumePreview from "../assets/resume-preview.png";
 
 const RESUME_PDF = "/V_Shashank_Resume.pdf";
 const DOWNLOAD_NAME = "V_Shashank_Resume.pdf";

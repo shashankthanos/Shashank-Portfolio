@@ -1,6 +1,6 @@
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
-import profilePic from "../Assets/linkdn.png";
+import profilePic from "../assets/linkdn.png";
 import "../Styles/Home.css";
 
 const BG_WORD = "DEVELOPER".split("");
