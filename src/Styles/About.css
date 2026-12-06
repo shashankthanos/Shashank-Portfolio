@@ -1,0 +1,422 @@
+/* ===== About Section — matches Home/Intro (black + red) ===== */
+.about-layout {
+    --red: #e50914;
+    --red-glow: rgba(229, 9, 20, 0.45);
+    --red-soft: rgba(229, 9, 20, 0.12);
+    --text: #ffffff;
+    --muted: #b3b3b3;
+    --card: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+
+    position: relative;
+    min-height: 100vh;
+    padding: 120px 24px 90px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(229, 9, 20, 0.1), transparent 60%), #000;
+    color: var(--text);
+    overflow: hidden;
+    font-family: inherit;
+}
+
+/* ---- Outlined background word (same style as DEVELOPER) ---- */
+.about-bg-text {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1100px, 95vw);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.about-bg-letter {
+    font-family: "Anton", "Bebas Neue", Impact, "Arial Narrow Bold", sans-serif;
+    font-size: 140px;
+    font-weight: 900;
+    fill: transparent;
+    stroke: var(--red);
+    stroke-width: 1.2;
+    opacity: 0;
+    animation: aboutLetterIn 0.8s ease forwards;
+    animation-delay: calc(var(--i) * 0.12s);
+}
+
+@keyframes aboutLetterIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 0.18; transform: translateY(0); }
+}
+
+.about-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+/* ---- Scroll reveal ---- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    transition-delay: var(--d, 0s);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---- Header ---- */
+.about-header {
+    text-align: center;
+}
+
+.about-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.8rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.eyebrow-line {
+    width: 50px;
+    height: 2px;
+    background: var(--red);
+}
+
+.about-title {
+    margin: 12px 0 0;
+    font-family: "Anton", "Bebas Neue", Impact, sans-serif;
+    font-size: clamp(3rem, 7vw, 5rem);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.about-title span {
+    color: var(--red);
+    text-shadow: 0 0 30px var(--red-glow);
+}
+
+/* ---- Intro + stats ---- */
+.about-intro {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.intro-text p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 0 0 16px;
+}
+
+.intro-text strong {
+    color: var(--text);
+}
+
+.intro-text .intro-lead {
+    color: var(--text);
+    font-size: 1.45rem;
+    line-height: 1.5;
+    font-weight: 600;
+}
+
+.accent {
+    color: var(--red);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.stat-card:hover {
+    border-color: var(--red);
+    box-shadow: 0 0 25px var(--red-soft);
+    transform: translateY(-4px);
+}
+
+.stat-value {
+    font-family: "Anton", "Bebas Neue", Impact, sans-serif;
+    font-size: 2.8rem;
+    color: var(--red);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ---- Cards ---- */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 24px;
+}
+
+.about-side {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.about-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    overflow: hidden;
+    text-align: start;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.about-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--red);
+    transition: width 0.5s ease;
+}
+
+.about-card:hover {
+    border-color: rgba(229, 9, 20, 0.5);
+    box-shadow: 0 0 35px var(--red-soft);
+}
+
+.about-card:hover::before {
+    width: 100%;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    margin: 0 0 22px;
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.card-index {
+    font-family: "Anton", "Bebas Neue", Impact, sans-serif;
+    color: var(--red);
+    font-size: 1.4rem;
+    letter-spacing: 0;
+}
+
+.pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border: 1px solid var(--red);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: var(--red);
+    white-space: nowrap;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 28px;
+    border-left: 2px solid rgba(229, 9, 20, 0.35);
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -8px;
+    top: 4px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.2), 0 0 18px var(--red-glow);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(229, 9, 20, 0.2), 0 0 18px var(--red-glow); }
+    50%      { box-shadow: 0 0 0 8px rgba(229, 9, 20, 0.05), 0 0 28px var(--red-glow); }
+}
+
+.timeline {
+    text-align: start;
+}
+
+.timeline-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+.timeline-top h4 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.timeline-company {
+    margin: 6px 0 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.timeline ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.timeline li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.timeline li::before {
+    content: "▸";
+    position: absolute;
+    left: 0;
+    color: var(--red);
+}
+
+/* Education */
+.edu-degree {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+}
+
+.edu-school {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* Languages */
+.chip-row {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: var(--red-soft);
+    border: 1px solid rgba(229, 9, 20, 0.3);
+    font-size: 0.9rem;
+}
+
+/* ---- Strengths marquee ---- */
+.strengths {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.strengths-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+}
+
+.strengths:hover .strengths-track {
+    animation-play-state: paused;
+}
+
+.strength {
+    font-family: "Anton", "Bebas Neue", Impact, sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 28px;
+}
+
+.strength-sep {
+    color: var(--red);
+    margin-left: 28px;
+}
+
+@keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+    .about-intro,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+    .intro-text {
+        text-align: center;
+    }
+}
+
+@media (max-width: 500px) {
+    .about-layout {
+        padding: 100px 16px 70px;
+    }
+    .about-card {
+        padding: 22px;
+    }
+    .intro-text .intro-lead {
+        font-size: 1.2rem;
+    }
+    .stat-value {
+        font-size: 2.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .about-bg-letter,
+    .strengths-track,
+    .timeline-dot {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
+    .about-bg-letter {
+        opacity: 0.22;
+    }
+}
